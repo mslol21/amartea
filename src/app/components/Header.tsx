@@ -35,7 +35,7 @@ export default function Header() {
     { name: "Sobre", href: "/#sobre" },
     { name: "Serviços", href: "/#especialidades" },
     { name: "Glossário", href: "/#glossario" },
-    { name: "Depoimentos", href: "/#depoimentos" },
+    { name: "Acolhimento", href: "/#depoimentos" },
     { name: "Como Funciona", href: "/#como-funciona" },
     { name: "Localização", href: "/#localizacao" },
     { name: "Trabalhe Conosco", href: "/trabalhe-conosco" },

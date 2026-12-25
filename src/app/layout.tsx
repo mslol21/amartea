@@ -19,8 +19,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Clínica Amar-TEA | Especialistas em Desenvolvimento Infantil e Método ABA",
-  description: "Clínica multidisciplinar em Suzano focada no desenvolvimento infantil. Especialistas em Método ABA, TEA, TDAH, Psicologia, Fonoaudiologia e Terapia Ocupacional.",
+  metadataBase: new URL('https://www.amartea.com.br/'),
+  title: "Clínica Amar-TEA em Suzano | Desenvolvimento infantil",
+  description: "Conheça a Clínica Amar-TEA em Suzano: desenvolvimento infantil, psicologia, fonoaudiologia e terapia ocupacional. Informações e agendamento de avaliação.",
   keywords: [
     "clínica infantil suzano", "psicologia infantil", "terapia ocupacional suzano", 
     "fonoaudiologia infantil", "TEA suzano", "autismo", "TDAH", "método ABA", 
@@ -35,18 +36,16 @@ export const metadata: Metadata = {
     telephone: false,
   },
   alternates: {
-    canonical: "https://www.amartea.com.br",
+    canonical: "/",
   },
   openGraph: {
     title: "Clínica Amar-TEA | Desenvolvimento e Cuidado Terapêutico",
-    description: "Clínica multidisciplinar de referência em reabilitação para TEA, TDAH, TOD e aplicação do Método ABA. Atendimento humanizado e especializado.",
-    url: "https://www.amartea.com.br",
+    description: "Clínica multidisciplinar em Suzano, com informações de atendimentos e avaliação para famílias.",
+    url: "/",
     siteName: "Clínica Amar-TEA",
     images: [
       {
         url: "/clinica.jpeg",
-        width: 1200,
-        height: 630,
         alt: "Clínica Amar-TEA - Fachada e recepção",
       },
     ],
@@ -56,7 +55,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Clínica Amar-TEA | Desenvolvimento Infantil",
-    description: "Especialistas em desenvolvimento infantil, Método ABA e reabilitação multidisciplinar.",
+    description: "Conheça a clínica multidisciplinar de Suzano e as etapas de avaliação.",
     images: ["/clinica.jpeg"],
   },
   robots: {

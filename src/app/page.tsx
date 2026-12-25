@@ -43,22 +43,31 @@ export default function LandingPage() {
 
   const faqData = [
     {
-      q: "Funciona mesmo?",
-      a: "Sim! Utilizamos abordagens baseadas em evidências científicas, como a Análise do Comportamento Aplicada (ABA), que é o padrão ouro para o tratamento do TEA e atrasos de desenvolvimento."
+      q: "Onde fica a Clínica Amar-TEA?",
+      a: "A clínica fica na Rua Antônio Renzi Primo, 121, em Suzano, São Paulo. Consulte a seção de localização para ver o mapa."
     },
     {
-      q: "Meu filho realmente precisa?",
-      a: "A intervenção precoce é fundamental. Quanto antes identificarmos e trabalharmos os atrasos, maior é o potencial de plasticidade cerebral e melhores são os resultados a longo prazo."
+      q: "Quais atendimentos a clínica oferece?",
+      a: "O site apresenta atendimentos multidisciplinares, incluindo psicologia, fonoaudiologia e terapia ocupacional. A equipe informa quais especialidades são adequadas a cada caso."
     },
     {
-      q: "É muito caro?",
-      a: "Oferecemos diferentes planos e pacotes terapêuticos. Acreditamos que o investimento no desenvolvimento do seu filho hoje evita custos emocionais e financeiros muito maiores no futuro."
+      q: "Como agendar uma avaliação?",
+      a: "O primeiro contato pode ser feito pelo botão de WhatsApp do site. A equipe de recepção orienta sobre as próximas etapas."
+    },
+    {
+      q: "Como saber se meu filho precisa de acompanhamento?",
+      a: "Uma avaliação individual é importante para compreender as necessidades da criança. Uma lista de sinais ou uma página da internet não estabelece diagnóstico."
+    },
+    {
+      q: "Como confirmar valores, planos e convênios?",
+      a: "Consulte a equipe de recepção antes de agendar para confirmar disponibilidade, valores e condições de atendimento."
     }
   ];
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <main className="flex flex-col min-h-screen">
       
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"MedicalClinic","@id":"https://www.amartea.com.br/#clinica","name":"Clínica Amar-TEA","url":"https://www.amartea.com.br/","image":"https://www.amartea.com.br/clinica.jpeg","logo":"https://www.amartea.com.br/logo.png","address":{"@type":"PostalAddress","streetAddress":"Rua Antônio Renzi Primo, 121","addressLocality":"Suzano","addressRegion":"SP","addressCountry":"BR"}},{"@type":"WebSite","@id":"https://www.amartea.com.br/#website","name":"Clínica Amar-TEA","url":"https://www.amartea.com.br/","inLanguage":"pt-BR","publisher":{"@id":"https://www.amartea.com.br/#clinica"}}]}) }} />
       {/* 1. HERO SECTION */}
       <section className="relative min-h-[90vh] flex items-center pt-28 bg-gradient-to-br from-primary/10 via-transparent to-secondary/5 overflow-hidden">
         <div className="container-custom grid lg:grid-cols-2 gap-16 items-center relative z-10">
@@ -68,10 +77,10 @@ export default function LandingPage() {
               <span>Clínica Especializada em Desenvolvimento Infantil</span>
             </div>
             <h1 className="text-3xl md:text-6xl font-bold text-text-main mb-6 leading-[1.1] tracking-tight">
-              Desenvolvimento Infantil <span className="text-primary">Especializado</span> & Multidisciplinar
+              Desenvolvimento Infantil <span className="text-primary">Especializado</span> em Suzano
             </h1>
             <p className="text-lg md:text-xl text-text-muted mb-10 leading-relaxed max-w-2xl">
-              Clínica de referência em reabilitação para <strong>TEA, TDAH, TOD, TAG e TPAC</strong>. 
+              Clínica multidisciplinar com atendimentos para <strong>TEA, TDAH, TOD, TAG e TPAC</strong>. 
               Somos especialistas no <strong>Método ABA</strong> e também oferecemos uma estrutura completa para <strong>atendimentos terapêuticos e clínicos convencionais</strong>.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
@@ -142,7 +151,7 @@ export default function LandingPage() {
             </div>
 
             <div className="text-center">
-              <p className="text-xl font-bold text-secondary mb-8">"Quanto antes agir, melhores são os resultados."</p>
+              <p className="text-xl font-bold text-secondary mb-8">"Uma avaliação pode ajudar a esclarecer suas dúvidas."</p>
               <a href={whatsappUrl} className="inline-flex items-center gap-2 text-primary-dark font-bold hover:underline decoration-2 underline-offset-4">
                 Quero conversar sobre meu filho <ArrowRight size={20} />
               </a>
@@ -201,11 +210,11 @@ export default function LandingPage() {
               </p>
               <div className="grid grid-cols-2 gap-6">
                 <div className="p-4 bg-surface rounded-xl shadow-sm">
-                  <div className="text-3xl font-bold text-primary mb-1">+500</div>
-                  <div className="text-sm text-text-muted font-medium">Famílias atendidas</div>
+                  <div className="text-3xl font-bold text-primary mb-1">Família</div>
+                  <div className="text-sm text-text-muted font-medium">Participação no cuidado</div>
                 </div>
                 <div className="p-4 bg-surface rounded-xl shadow-sm">
-                  <div className="text-3xl font-bold text-secondary mb-1">100%</div>
+                  <div className="text-3xl font-bold text-secondary mb-1">Cuidado</div>
                   <div className="text-sm text-text-muted font-medium">Plano individualizado</div>
                 </div>
               </div>
@@ -213,7 +222,7 @@ export default function LandingPage() {
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-4">
                 <div className="rounded-3xl overflow-hidden shadow-lg aspect-[3/4]">
-                  <Image src="/salasensorial.jpeg" alt="Equipe Amar-TEA" width={400} height={530} className="w-full h-full object-cover" />
+                  <Image src="/salasensorial.jpeg" alt="Sala de integração sensorial da Amar-TEA" width={400} height={530} className="w-full h-full object-cover" />
                 </div>
                 <div className="rounded-3xl overflow-hidden shadow-lg aspect-square bg-secondary p-8 flex items-center justify-center text-white text-center">
                    <p className="font-heading font-bold text-xl">Ambiente acolhedor e lúdico</p>
@@ -221,10 +230,10 @@ export default function LandingPage() {
               </div>
               <div className="space-y-4 pt-8">
                 <div className="rounded-3xl overflow-hidden shadow-lg aspect-square">
-                  <Image src="/salahabilidadessocial.jpeg" alt="Ambiente Real" width={400} height={400} className="w-full h-full object-cover" />
+                  <Image src="/salahabilidadessocial.jpeg" alt="Sala de habilidades sociais da Amar-TEA" width={400} height={400} className="w-full h-full object-cover" />
                 </div>
                 <div className="rounded-3xl overflow-hidden shadow-lg aspect-[3/4]">
-                   <Image src="/salafisioterapia.jpeg" alt="Cuidado" width={400} height={530} className="w-full h-full object-cover" />
+                   <Image src="/salafisioterapia.jpeg" alt="Sala de fisioterapia da Amar-TEA" width={400} height={530} className="w-full h-full object-cover" />
                 </div>
               </div>
             </div>
@@ -263,7 +272,7 @@ export default function LandingPage() {
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-4 mt-8">
                   <div className="h-48 bg-soft-blue rounded-3xl overflow-hidden">
-                     <Image src="/salapsicologia.jpeg" alt="Terapia" width={300} height={200} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+                     <Image src="/salapsicologia.jpeg" alt="Sala de psicologia da Amar-TEA" width={300} height={200} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
                   </div>
                   <div className="h-64 bg-primary rounded-3xl flex items-center justify-center p-8 text-white text-center shadow-lg">
                     <p className="font-bold text-xl">Integração Total entre Áreas</p>
@@ -274,7 +283,7 @@ export default function LandingPage() {
                      <p className="font-bold text-xl">Evolução Monitorada</p>
                   </div>
                   <div className="h-48 bg-soft-lavender rounded-3xl overflow-hidden">
-                     <Image src="/salapsicopedagogia.jpeg" alt="Equipe" width={300} height={200} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+                     <Image src="/salapsicopedagogia.jpeg" alt="Sala de psicopedagogia da Amar-TEA" width={300} height={200} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
                   </div>
                 </div>
               </div>
@@ -386,7 +395,7 @@ export default function LandingPage() {
             <div className="bg-surface/80 backdrop-blur-md p-8 md:p-12 rounded-[2.5rem] border border-surface/50 shadow-sm">
               <h2 className="text-3xl md:text-5xl font-bold mb-8 italic tracking-tight text-text-main">Ciência e <span className="text-primary">Evolução</span></h2>
               <p className="text-lg text-text-muted mb-10 leading-relaxed">
-                Nossas intervenções seguem os protocolos internacionais mais rigorosos, garantindo que cada minuto de terapia seja focado no potencial do seu filho.
+                A equipe busca orientar as intervenções de acordo com a avaliação e as necessidades de cada criança.
               </p>
               <div className="space-y-6">
                 {[
@@ -537,7 +546,7 @@ export default function LandingPage() {
                 {[
                   { t: "Olhar Multidisciplinar", d: "As especialistas (Fono, Psico, TO) discutem cada caso semanalmente." },
                   { t: "Treinamento de Pais", d: "Ensinamos a família a como dar continuidade ao tratamento em casa." },
-                  { t: "Mediação Escolar", d: "Alinhamos estratégias com a escola para garantir a inclusão real." }
+                  { t: "Mediação Escolar", d: "Buscamos alinhar estratégias com a escola para apoiar a inclusão." }
                 ].map((item, i) => (
                   <li key={i} className="flex gap-4">
                     <div className="w-6 h-6 rounded-full bg-primary/20 flex-shrink-0 mt-1 flex items-center justify-center">
@@ -594,39 +603,19 @@ export default function LandingPage() {
       <section id="depoimentos" className="section-padding bg-secondary/10 overflow-hidden">
         <div className="container-custom text-center mb-16 flex justify-center">
           <div className="bg-surface/80 backdrop-blur-md p-8 md:p-10 rounded-[2rem] border border-surface/50 shadow-sm inline-block mx-auto max-w-3xl">
-            <h2 className="text-2xl md:text-4xl font-bold text-text-main">O que os pais dizem</h2>
+            <h2 className="text-2xl md:text-4xl font-bold text-text-main">Como acolhemos as famílias</h2>
           </div>
         </div>
         <div className="container-custom grid md:grid-cols-3 gap-8">
           {[
-            {
-              text: "A evolução do meu filho na fala em apenas 3 meses foi inacreditável. A equipe da Amar-TEA tem um carinho que nunca vi antes.",
-              author: "Mariana, mãe do Lucas (4 anos)",
-              avatar: "M"
-            },
-            {
-              text: "Enfim um lugar onde nos sentimos acolhidos. As orientações para os pais mudaram nossa dinâmica em casa. Hoje o Pedro é outra criança.",
-              author: "Carlos, pai do Pedro (6 anos)",
-              avatar: "C"
-            },
-            {
-              text: "O diagnóstico de autismo foi um susto, mas a Amar-TEA nos mostrou o caminho. Hoje vejo meu filho conquistando autonomia a cada dia.",
-              author: "Ana, mãe do Gabriel (5 anos)",
-              avatar: "A"
-            }
+            { title: "Primeiro contato", text: "A recepção orienta as famílias sobre as etapas da avaliação.", icon: MessageCircle },
+            { title: "Plano individualizado", text: "O site apresenta uma proposta de atendimento baseada nas necessidades de cada criança.", icon: ClipboardList },
+            { title: "Participação da família", text: "A família participa das etapas de acompanhamento e das conversas com a equipe.", icon: Users }
           ].map((item, i) => (
-            <div 
-              key={i} 
-              className="p-10 card-premium relative"
-            >
-              <div className="flex gap-1 text-mustard mb-6">
-                {[...Array(5)].map((_, i) => <Star key={i} size={18} fill="currentColor" />)}
-              </div>
-              <p className="text-lg text-text-main italic mb-8">"{item.text}"</p>
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center font-bold">{item.avatar}</div>
-                <span className="font-bold text-text-main">{item.author}</span>
-              </div>
+            <div key={i} className="p-10 card-premium relative">
+              <item.icon className="text-primary mb-6" size={28} aria-hidden="true" />
+              <h3 className="font-bold text-text-main mb-4">{item.title}</h3>
+              <p className="text-lg text-text-muted">{item.text}</p>
             </div>
           ))}
         </div>
@@ -668,17 +657,19 @@ export default function LandingPage() {
             {faqData.map((faq, i) => (
               <div key={i} className="card-premium overflow-hidden">
                 <button 
+                  type="button"
+                  id={`faq-q-${i}`}
+                  aria-expanded={activeFaq === i}
+                  aria-controls={`faq-a-${i}`}
                   onClick={() => setActiveFaq(activeFaq === i ? null : i)}
                   className="w-full px-8 py-6 flex items-center justify-between text-left font-bold text-lg text-text-main hover:bg-background/50 transition-colors"
                 >
                   {faq.q}
                   <ChevronDown className={`transition-transform ${activeFaq === i ? 'rotate-180' : ''}`} />
                 </button>
-                {activeFaq === i && (
-                  <div className="px-8 pb-8 text-text-muted leading-relaxed">
-                    {faq.a}
-                  </div>
-                )}
+                <div id={`faq-a-${i}`} aria-labelledby={`faq-q-${i}`} hidden={activeFaq !== i} className="px-8 pb-8 text-text-muted leading-relaxed">
+                  {faq.a}
+                </div>
               </div>
             ))}
           </div>
@@ -689,7 +680,7 @@ export default function LandingPage() {
       <section className="py-24 bg-gradient-to-r from-primary/10 via-transparent to-secondary/10 border-y border-primary/5 relative overflow-hidden">
         <div className="container-custom text-center relative z-10">
           <div>
-             <h2 className="text-2xl md:text-4xl font-bold text-text-main mb-10 leading-tight max-w-3xl mx-auto">Não deixe para depois. O tempo é o melhor aliado do seu filho.</h2>
+             <h2 className="text-2xl md:text-4xl font-bold text-text-main mb-10 leading-tight max-w-3xl mx-auto">Converse com a equipe sobre a avaliação do seu filho.</h2>
              <a 
                 href={whatsappUrl} 
                 target="_blank" 
@@ -728,6 +719,7 @@ export default function LandingPage() {
             </div>
             <div className="rounded-3xl overflow-hidden h-[300px] md:h-[400px] shadow-inner bg-gray-200 border-4 border-surface">
                <iframe 
+                title="Mapa da Clínica Amar-TEA em Suzano"
                 src="https://maps.google.com/maps?q=Rua+Ant%C3%B4nio+Renzi+Primo,+121+-+Vila+Costa,+Suzano+-+SP&t=&z=15&ie=UTF8&iwloc=&output=embed" 
                 width="100%" 
                 height="100%" 
@@ -745,10 +737,10 @@ export default function LandingPage() {
         <div className="container-custom max-w-4xl">
           <div>
             <h2 className="text-3xl md:text-5xl font-bold text-text-main mb-8 leading-tight">
-              Quanto antes começar, melhor será o desenvolvimento do seu filho
+              Conheça as etapas de avaliação e acompanhamento
             </h2>
             <p className="text-xl text-text-muted mb-12">
-              Não perca a janela de oportunidade do desenvolvimento infantil. Nossa equipe está pronta para acolher sua família hoje mesmo.
+              Nossa equipe está disponível para orientar a sua família sobre as etapas de atendimento.
             </p>
             <a 
               href={whatsappUrl} 
@@ -774,6 +766,6 @@ export default function LandingPage() {
           });
         `
       }} />
-    </div>
+    </main>
   );
 }

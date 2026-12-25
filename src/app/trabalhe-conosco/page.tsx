@@ -11,7 +11,6 @@ const fadeIn = {
 };
 
 export default function WorkWithUs() {
-  const email = "contato@clinicamartea.com.br"; // Exemplo, o usuário não forneceu um específico
 
   return (
     <div className="pt-32 pb-20 bg-gradient-to-b from-primary-bg to-white min-h-screen">
@@ -95,25 +94,25 @@ export default function WorkWithUs() {
             <div className="bg-white rounded-3xl p-8 md:p-10 text-text-main shadow-2xl">
               <h3 className="text-2xl font-bold mb-6">Envie seu currículo</h3>
               <p className="text-text-muted mb-8">
-                Encaminhe seu currículo atualizado e o link do seu portfólio ou LinkedIn para o e-mail abaixo:
+                Consulte os canais oficiais da clínica para confirmar as oportunidades disponíveis e o canal correto de envio de currículo.
               </p>
               
-              <a 
-                href={`mailto:${email}`}
+              <Link 
+                href="/#localizacao"
                 className="flex flex-col sm:flex-row items-center gap-4 p-6 rounded-2xl bg-primary-bg border border-primary/10 hover:border-primary/30 transition-all group overflow-hidden"
               >
                 <div className="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center group-hover:scale-110 transition-transform shrink-0">
                   <Mail size={24} />
                 </div>
                 <div className="text-center sm:text-left overflow-hidden">
-                  <span className="block text-xs text-text-muted font-bold uppercase tracking-wider">E-mail para contato</span>
-                  <span className="text-sm md:text-base lg:text-lg font-bold text-primary break-all">{email}</span>
+                  <span className="block text-xs text-text-muted font-bold uppercase tracking-wider">Contato da clínica</span>
+                  <span className="text-sm md:text-base lg:text-lg font-bold text-primary break-all">Consultar contato</span>
                 </div>
-              </a>
+              </Link>
 
               <div className="mt-8 pt-8 border-t border-gray-100">
                 <p className="text-sm text-text-muted">
-                  * Informe no assunto do e-mail sua área de atuação (Ex: "Vaga - Fonoaudiologia").
+                  * Confirme o canal de recrutamento antes de enviar seus dados.
                 </p>
               </div>
             </div>
