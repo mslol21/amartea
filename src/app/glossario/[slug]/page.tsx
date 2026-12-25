@@ -1,13 +1,10 @@
-"use client";
-
-import { useParams, useRouter } from "next/navigation";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { glossaryData } from "../data";
-import { motion } from "framer-motion";
 import { ArrowLeft, Heart, Brain, Puzzle, Info, Star, MessageSquare } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
 
-const iconMap: { [key: string]: any } = {
+const iconMap: Record<string, typeof Info> = {
   tea: Puzzle,
   tdah: Brain,
   tod: MessageSquare,
@@ -18,25 +15,36 @@ const iconMap: { [key: string]: any } = {
   tps: Heart
 };
 
-export default function GlossaryDetailPage() {
-  const params = useParams();
-  const [item, setItem] = useState<any>(null);
+type PageProps = { params: Promise<{ slug: string }> };
 
-  useEffect(() => {
-    const slug = params.slug as string;
-    const found = glossaryData.find((d) => d.id === slug);
-    if (found) {
-      setItem(found);
-    }
-  }, [params.slug]);
+export const dynamicParams = false;
 
-  if (!item) {
-    return (
-      <div className="container" style={{ padding: "10rem 2rem", textAlign: "center" }}>
-        <h2 style={{ color: "var(--primary)" }}>Carregando informações...</h2>
-      </div>
-    );
-  }
+export function generateStaticParams() {
+  return glossaryData.map(item => ({ slug: item.id }));
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const item = glossaryData.find(entry => entry.id === slug);
+  if (!item) notFound();
+  const title = `${item.abbr}: ${item.title} | Glossário Amar-TEA`;
+  const description = `Conheça o significado de ${item.abbr} no glossário de desenvolvimento infantil da Clínica Amar-TEA, em Suzano.`;
+  const url = `/glossario/${item.id}`;
+  return {
+    title, description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "website", title, description, url,
+      siteName: "Clínica Amar-TEA", locale: "pt_BR", images: ["/clinica.jpeg"],
+    },
+    twitter: { card: "summary_large_image", title, description, images: ["/clinica.jpeg"] },
+  };
+}
+
+export default async function GlossaryDetailPage({ params }: PageProps) {
+  const { slug } = await params;
+  const item = glossaryData.find(entry => entry.id === slug);
+  if (!item) notFound();
 
   const IconComponent = iconMap[item.id] || Info;
 
@@ -86,23 +94,24 @@ export default function GlossaryDetailPage() {
                 {item.description}
               </p>
 
+              <p className="text-sm text-text-muted mb-6">Conteúdo informativo; não substitui avaliação individual por profissional habilitado.</p>
               <hr className="border-primary/5 mb-12" />
 
               <div className="prose prose-lg max-w-none text-text-main">
                 {item.content.split('\n').map((line: string, i: number) => {
                   if (line.trim().startsWith('###')) {
                     return (
-                      <h3 key={i} className="text-xl md:text-3xl font-bold mt-12 mb-6 font-heading flex items-center gap-3" style={{ color: item.color }}>
+                      <h2 key={i} className="text-xl md:text-3xl font-bold mt-12 mb-6 font-heading flex items-center gap-3" style={{ color: item.color }}>
                         <div className="w-8 h-1 bg-current opacity-30 rounded-full" /> {line.replace('###', '')}
-                      </h3>
+                      </h2>
                     );
                   }
                   if (line.trim().startsWith('-')) {
                     return (
-                      <li key={i} className="list-none relative pl-8 mb-4 text-base md:text-lg leading-relaxed group">
+                      <p key={i} className="relative pl-8 mb-4 text-base md:text-lg leading-relaxed group">
                         <span className="absolute left-0 font-bold transition-transform group-hover:scale-125" style={{ color: item.color }}>•</span>
                         {line.replace('-', '').trim()}
-                      </li>
+                      </p>
                     );
                   }
                   if (line.trim().startsWith('1.') || line.trim().startsWith('2.') || line.trim().startsWith('3.')) {
@@ -136,7 +145,7 @@ export default function GlossaryDetailPage() {
                   <Heart size={40} />
                 </div>
                 <div className="flex-grow text-center md:text-left">
-                  <h4 className="text-2xl md:text-3xl font-bold mb-2 text-primary-dark font-heading">Sua dúvida é sobre {item.abbr}?</h4>
+                  <h2 className="text-2xl md:text-3xl font-bold mb-2 text-primary-dark font-heading">Sua dúvida é sobre {item.abbr}?</h2>
                   <p className="text-lg text-text-muted leading-relaxed">Nossa equipe multidisciplinar pode ajudar com avaliações detalhadas e planos de reabilitação específicos para cada perfil.</p>
                 </div>
                 <a 

@@ -27,7 +27,7 @@ export default function Footer() {
               <li><Link href="/#sobre" className="text-white/60 hover:text-white transition-colors">Sobre a Clínica</Link></li>
               <li><Link href="/#especialidades" className="text-white/60 hover:text-white transition-colors">Serviços & Especialidades</Link></li>
               <li><Link href="/#glossario" className="text-white/60 hover:text-white transition-colors">Glossário de Siglas</Link></li>
-              <li><Link href="/#depoimentos" className="text-white/60 hover:text-white transition-colors">Depoimentos</Link></li>
+              <li><Link href="/#depoimentos" className="text-white/60 hover:text-white transition-colors">Acolhimento</Link></li>
               <li><Link href="/#como-funciona" className="text-white/60 hover:text-white transition-colors">Como Funciona</Link></li>
               <li><Link href="/#localizacao" className="text-white/60 hover:text-white transition-colors">Onde Estamos</Link></li>
               <li><Link href="/trabalhe-conosco" className="text-white/60 hover:text-white transition-colors">Trabalhe Conosco</Link></li>
